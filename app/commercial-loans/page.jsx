@@ -30,7 +30,7 @@ export default function CommercialLoans() {
       <section className="bp-hub-hero">
         <div className="bp-wrap bp-hero-split">
           <div className="bp-hero-text">
-            <p className="bp-eyebrow" style={{ color: '#F6D200' }}>Commercial Financing · Nationwide</p>
+            <p className="bp-eyebrow" style={{ color: '#F6D200' }}>Commercial Financing · Nationwide except CA &amp; AZ</p>
             <h1 className="bp-h1">The Deals<br />We Get Done.</h1>
             <p className="bp-hero-sub">Owner-occupied and investor financing for the deals a bank turns down. When your tax returns do not tell the whole story, one of these programs still gets you to the closing table. $100K to $2M.</p>
             <div className="bp-cta-row">
