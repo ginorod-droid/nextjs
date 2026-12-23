@@ -94,8 +94,8 @@ const groups = [
       {
         q: 'What should I plan to pay for before closing?',
         a: [
-          'Third-party reports. On an owner-occupied bank statement loan, plan on a new appraisal and a Phase I environmental report, both paid by you.',
-          'You review written terms before you spend money on reports. You also see our fee in writing before you commit.',
+          'The appraisal, for sure. Once your deal clears pre-approval and goes into loan processing, you pay for it.',
+          'Some deals also need a Phase I environmental report, and you pay for that too. You review written terms before you spend money on either one.',
         ],
       },
     ],
