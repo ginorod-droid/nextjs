@@ -270,7 +270,6 @@ export default function Home() {
               {([
                 ["$100K to $20M", "Loan sizes we arrange"],
                 ["No tax returns", "On most of our programs"],
-                ["No upfront fees", "We are paid at closing"],
                 ["Since 2004", "Colorado broker license"],
               ] as [string,string][]).map(([big, small], i) => (
                 <div key={i} style={{ borderLeft: `3px solid ${i % 2 === 0 ? YELLOW : GREEN}`, paddingLeft: 16 }}>
@@ -342,7 +341,7 @@ export default function Home() {
                 You are a solid borrower, and a bank turned you down over a tax return that doesn&apos;t show what the business really earns. That is the deal we work on every day. We get your loan qualified on your bank statements, on the property, or on your credit and equity, and we take it to lenders who say yes to the commercial buildings a bank walks away from.
               </p>
               <p style={{ fontFamily: I, fontSize: 17, lineHeight: 1.8, color: "#555", marginBottom: 28 }}>
-                Acoma works as your broker from the first call to the closing table. You deal with one person who knows your file, and you pay nothing until the loan closes.
+                Acoma works as your broker from the first call to the closing table. You deal with one person who knows your file.
               </p>
               <a href="/commercial-loans"
                 style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", background: YELLOW, color: NAVY, padding: "14px 26px", textDecoration: "none", display: "inline-block" }}>
@@ -377,7 +376,7 @@ export default function Home() {
                 specs: [["Loan size","$100K to $2M"],["Leverage","Up to 80% LTV"],["Credit","650 and up"],["Income","12 months of business bank statements"],["Use","Purchase, refinance, cash-out"],["Occupancy","Owner-occupied"]],
                 property: "Office, retail, warehouse, light industrial, automotive, self-storage, mixed-use, restaurants and day care.",
                 fit: "The business occupies the property, the building sits in or near a metro market, and the owner brings 20 percent or more to the deal.",
-                know: "Plan on a new appraisal and a Phase I environmental report, paid by the borrower. You hear that from us on day one so the cost and the timing never surprise you.",
+                know: "Once your deal clears pre-approval and goes into loan processing, you pay for the appraisal, and possibly a Phase I environmental report. You hear that from us on day one so the cost and the timing never surprise you.",
                 href: "/broker-programs/bank-statement", cta: "See the Bank Statement Program", external: false,
               },
               {
@@ -577,8 +576,8 @@ export default function Home() {
           <FadeUp>
             <div style={{ marginTop: 64, background: GREEN, padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>
               <div>
-                <p style={{ fontFamily: P, fontWeight: 900, fontSize: 24, color: W, marginBottom: 6 }}>No upfront fees.</p>
-                <p style={{ fontFamily: I, fontSize: 16, lineHeight: 1.6, color: "rgba(255,255,255,0.9)", maxWidth: 620 }}>Acoma is paid when your loan closes. You will see our fee in writing before you commit to anything.</p>
+                <p style={{ fontFamily: P, fontWeight: 900, fontSize: 24, color: W, marginBottom: 6 }}>What you pay for.</p>
+                <p style={{ fontFamily: I, fontSize: 16, lineHeight: 1.6, color: "rgba(255,255,255,0.9)", maxWidth: 620 }}>Once your deal clears pre-approval and goes into loan processing, you pay for the appraisal. Some deals also need a Phase I environmental report, and you pay for that too.</p>
               </div>
               <a href="https://calendly.com/acomacapitalpartners/new-meeting" target="_blank" rel="noopener"
                 style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", background: YELLOW, color: NAVY, padding: "18px 36px", textDecoration: "none", whiteSpace: "nowrap" as const }}>

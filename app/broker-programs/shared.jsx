@@ -8,7 +8,11 @@ export const EMAIL = 'mailto:ginorod@acomacapitalpartners.com'
 
 export const PTYPES = 'Retail · Mixed-Use (commercial) · Warehouse & Self-Storage · Office · Light Industrial · Automotive · Mobile Home Park · Restaurants · Bars · Day Care'
 
-export const CREDIT = 'A qualifying credit score is required, starting at 650. Both rate and terms improve as the score rises.'
+const creditLine = (min) => `A qualifying credit score is required, starting at ${min}. Both rate and terms improve as the score rises.`
+
+export const CREDIT = creditLine('650')
+
+export const COSTS = 'Once your deal clears pre-approval and goes into loan processing, you pay for the appraisal. Some deals also need a Phase I environmental report, and you pay for that too.'
 
 export const programs = [
   {
@@ -247,6 +251,7 @@ export function ProgramRows({ variant = 'client' }) {
 
 export function ProgramView({ program }) {
   const p = program
+  const minCredit = p.specs.find(([label]) => label === 'Minimum FICO')[1]
   return (
     <div id="bp">
       <style dangerouslySetInnerHTML={{ __html: bpStyles }} />
@@ -318,7 +323,8 @@ export function ProgramView({ program }) {
             ))}
           </div>
           {p.extra ? <p className="bp-extra">{p.extra}</p> : null}
-          <p className="bp-credit"><strong>Credit required.</strong> {CREDIT}</p>
+          <p className="bp-credit"><strong>Credit required.</strong> {creditLine(minCredit)}</p>
+          <p className="bp-credit"><strong>What you pay for.</strong> {COSTS}</p>
         </div>
       </section>
 
@@ -456,7 +462,7 @@ export const bpStyles = `
 .bp-spec-label { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#aaa; margin-bottom:10px; }
 .bp-spec-value { font-size:22px; font-weight:900; color:#202A54; letter-spacing:-0.01em; line-height:1.2; }
 .bp-extra { margin-top:28px; font-size:14px; color:#777; line-height:1.7; max-width:820px; }
-.bp-credit { margin-top:18px; font-size:15px; color:#334; line-height:1.7; max-width:820px; border-left:4px solid #2C9143; padding:4px 0 4px 16px; }
+#bp .bp-credit { margin-top:18px; font-size:15px; color:#334; line-height:1.7; max-width:820px; border-left:4px solid #2C9143; padding:4px 0 4px 16px; }
 .bp-credit strong { color:#202A54; }
 
 /* WHEN GRID */

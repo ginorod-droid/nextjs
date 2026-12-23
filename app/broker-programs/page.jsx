@@ -114,7 +114,7 @@ const PROCESS = [
   ['2', 'Authorization to pull credit', 'The borrower signs an authorization so we can pull the credit report and read the file accurately.', ''],
   ['3', 'LOI and rate issued', 'We issue a letter of intent with the rate, term, and structure we can get done.', ''],
   ['4', 'List of conditions', 'A clear checklist of what the file needs to reach closing. No surprises later.', ''],
-  ['5', 'Appraisal ordered', 'We order the appraisal and third-party reports the property requires.', ''],
+  ['5', 'Appraisal ordered', 'We order the appraisal, and a Phase I environmental report if the deal needs one. The borrower pays for both.', ''],
   ['6', 'Submission', 'The complete file goes to the capital source for underwriting.', ''],
   ['7', 'Conditions cleared', 'We work the conditions down to zero and move the file to the closing table.', 'g'],
   ['8', 'Funded', 'The loan closes and funds. Your borrower is done, and you get paid.', 'y'],
