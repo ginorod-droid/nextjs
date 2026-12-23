@@ -113,7 +113,7 @@ const groups = [
       {
         q: 'Do you work outside Colorado?',
         a: [
-          'Yes. We arrange commercial financing nationwide, though some programs are not offered in every state.',
+          'Yes. We arrange commercial financing nationwide, except California and Arizona. We do not do deals in either state.',
           'Property sales are different. We handle those directly in Colorado and through licensed local partners in other states.',
         ],
       },

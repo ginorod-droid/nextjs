@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
 import LeadCapture from "./components/LeadCapture";
+import { AREA_SERVED } from "./service-area";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Acoma Capital Partners | Commercial Real Estate Financing & Brokerage",
   description:
-    "When the bank turns you down, Acoma is your answer. Bank statement, lite doc, no doc, rental and bridge financing arranged nationwide for business owners and investors, plus commercial property sales.",
+    "When the bank turns you down, Acoma is your answer. Bank statement, lite doc, no doc, rental and bridge financing arranged nationwide, except California and Arizona, plus commercial property sales.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Acoma Capital Partners",
     title: "Acoma Capital Partners | Commercial Real Estate Financing & Brokerage",
     description:
-      "When the bank turns you down, Acoma is your answer. Bank statement, lite doc, no doc, rental and bridge financing arranged nationwide for business owners and investors, plus commercial property sales.",
+      "When the bank turns you down, Acoma is your answer. Bank statement, lite doc, no doc, rental and bridge financing arranged nationwide, except California and Arizona, plus commercial property sales.",
   },
 };
 
@@ -49,10 +50,10 @@ const ORG_JSONLD = {
   telephone: "+1-720-772-1327",
   email: "ginorod@acomacapitalpartners.com",
   description:
-    "Denver-based commercial real estate brokerage arranging financing nationwide, including the deals banks decline, and brokering commercial property in Colorado and through licensed local partners across the country.",
+    "Denver-based commercial real estate brokerage arranging financing nationwide except California and Arizona, including the deals banks decline, and brokering commercial property in Colorado and through licensed local partners in other states. No deals in California or Arizona.",
   disambiguatingDescription:
     "Independent commercial real estate financing and brokerage firm based in Denver, Colorado, led by principal Gino Rodrigues. A distinct company, unaffiliated with any other business that shares the Acoma name.",
-  areaServed: { "@type": "Country", name: "United States" },
+  areaServed: AREA_SERVED,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Denver",

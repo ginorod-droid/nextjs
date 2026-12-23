@@ -1,5 +1,6 @@
 // app/partners/page.jsx
 import { bpStyles, BrokerNav, BrokerFooter, JsonLd, CAL, FORM, EMAIL } from '../broker-programs/shared'
+import { AREA_SERVED } from '../service-area'
 
 export const metadata = {
   title: 'Work With Us | For Experienced Brokers & Professionals | Acoma Capital Partners',
@@ -44,7 +45,7 @@ const partnersJsonLd = {
   url: 'https://www.acomacapitalpartners.com/partners',
   telephone: '+1-720-772-1327',
   email: 'ginorod@acomacapitalpartners.com',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   address: { '@type': 'PostalAddress', addressLocality: 'Denver', addressRegion: 'CO', addressCountry: 'US' },
   description: 'Referral partnerships for experienced brokers and professionals. Refer a business that needs capital, a commercial property, or a home seller, and earn when the deal closes.',
 }

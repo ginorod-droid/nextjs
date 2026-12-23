@@ -345,7 +345,7 @@ export default function BrokerPortal() {
             <>
               <p className="pp-label">Submit Your Deal</p><div className="pp-rule" />
               <h2>Tell us about the deal.</h2>
-              <p className="pp-lead">Welcome{broker.name ? ', ' + broker.name.split(' ')[0] : ''}. Give us the shape of it and we will come back with a straight read, usually the same day.</p>
+              <p className="pp-lead">Welcome{broker.name ? ', ' + broker.name.split(' ')[0] : ''}. Give us the shape of it and we will come back with a straight read, usually the same day. We do not do deals in California or Arizona.</p>
               <div className="pp-card-nav">
                 <form className="pp-form" onSubmit={submitDeal}>
                   <input type="text" className="pp-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} />

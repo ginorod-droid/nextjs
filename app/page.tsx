@@ -112,7 +112,7 @@ function DealForm() {
         {status === "sending" ? "Sending…" : "Submit Deal →"}
       </button>
       <p style={{ fontFamily: "'Inter',sans-serif", fontSize: 12, lineHeight: 1.6, color: "#8a93a3", marginTop: 14 }}>
-        By submitting you agree we may contact you about your deal. Acoma arranges financing through its network and is not a lender.
+        We do not do deals in California or Arizona. By submitting you agree we may contact you about your deal. Acoma arranges financing through its network and is not a lender.
       </p>
     </form>
   );
@@ -231,7 +231,7 @@ export default function Home() {
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1200, margin: "0 auto", padding: "80px 40px 90px", width: "100%" }}>
           <FadeUp>
             <p style={{ fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.25em", textTransform: "uppercase", color: W, marginBottom: 28 }}>
-              Commercial Real Estate Financing &amp; Brokerage · Nationwide
+              Commercial Real Estate Financing &amp; Brokerage · Nationwide except CA &amp; AZ
             </p>
           </FadeUp>
           <FadeUp delay={0.1}>
@@ -311,7 +311,7 @@ export default function Home() {
                 { text: "Multifamily & Mixed-Use", color: YELLOW },
                 { text: "Bridge & Private Lending", color: BLUE },
                 { text: "Commercial Sales", color: GREEN },
-                { text: "Nationwide", color: YELLOW },
+                { text: "Nationwide except CA & AZ", color: YELLOW },
               ].map((item, i) => (
                 <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 0 }}>
                   <span style={{ fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,0.85)", whiteSpace: "nowrap", padding: "0 48px" }}>
@@ -466,7 +466,7 @@ export default function Home() {
                   "Bankruptcy eligible one day after discharge",
                   "Notice of default considered",
                   "Late mortgage payments accepted",
-                  "Nationwide lending in eligible states",
+                  "Nationwide, except California and Arizona",
                 ].map((item, i) => (
                   <li key={i} style={{ fontFamily: I, fontSize: 15, lineHeight: 1.5, color: W, display: "flex", gap: 10, alignItems: "flex-start" }}>
                     <span style={{ color: YELLOW, fontWeight: 900, flexShrink: 0, lineHeight: 1.4 }}>›</span>
@@ -691,7 +691,7 @@ export default function Home() {
                 We work as a broker on every deal. The loans come from our lending network and the buyers come from our relationships, which keeps us on your side of the table from start to finish.
               </p>
               <p style={{ fontFamily: I, fontSize: 17, lineHeight: 1.8, color: "#777", marginBottom: 56 }}>
-                Financing is arranged nationwide. Property sales are handled directly in Colorado and through licensed local partners in other states.
+                Financing is arranged nationwide. Property sales are handled directly in Colorado and through licensed local partners in other states. We do not do deals in California or Arizona.
               </p>
             </FadeUp>
           </div>
@@ -750,7 +750,7 @@ export default function Home() {
                 <p style={{ fontFamily: I, fontSize: 14, color: "rgba(255,255,255,0.6)", lineHeight: 1.8 }}>
                   <a href="/commercial-loans" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Commercial Loans · Owners &amp; Investors</a><br />
                   <a href="/broker-programs" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Deal Desk · Bring Us the Deal</a><br />
-                  <a href="/commercial-loans#bridge" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Bridge &amp; Private Lending · Nationwide</a><br />
+                  <a href="/commercial-loans#bridge" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Bridge &amp; Private Lending</a><br />
                   <a href="/partners" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Work With Us · For Brokers &amp; Professionals</a>
                 </p>
               </div>

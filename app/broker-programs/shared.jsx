@@ -2,6 +2,8 @@
 // Shared data, styles, and building blocks for the Acoma commercial loan pages.
 // Program terms for the commercial-only set.
 
+import { AREA_SERVED } from '../service-area'
+
 export const CAL   = 'https://calendly.com/acomacapitalpartners/new-meeting'
 export const FORM  = '/broker-portal'
 export const EMAIL = 'mailto:ginorod@acomacapitalpartners.com'
@@ -124,7 +126,7 @@ export function programsJsonLd(pageUrl) {
     url: pageUrl,
     telephone: '+1-720-772-1327',
     email: 'ginorod@acomacapitalpartners.com',
-    areaServed: 'US',
+    areaServed: AREA_SERVED,
     address: { '@type': 'PostalAddress', addressLocality: 'Denver', addressRegion: 'CO', addressCountry: 'US' },
     description: 'Commercial property financing for owners and investors: bank statement, lite doc, and no doc programs from $100K to $2M.',
     makesOffer: programs.map((p) => ({
