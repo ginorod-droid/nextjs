@@ -10,6 +10,7 @@ const PATHS = [
   "/commercial-loans",
   "/broker-programs",
   ...programs.map((p) => `/broker-programs/${p.slug}`),
+  "/commercial-loan-questions",
   "/partners",
   "/buyer-questionnaire",
 ];

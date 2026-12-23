@@ -201,6 +201,7 @@ export function BrokerFooter() {
             <a href="/commercial-loans">Commercial Loans</a>
             <a href="/broker-programs">Deal Desk</a>
             <a href="/commercial-loans#bridge">Bridge Loans</a>
+            <a href="/commercial-loan-questions">Loan Questions</a>
             <a href="/partners">Work With Us</a>
             <a href={CAL} target="_blank" rel="noreferrer">Discuss Your Deal</a>
           </div>
