@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { programs } from "./broker-programs/shared";
+
+const SITE = "https://www.acomacapitalpartners.com";
+
+// Public pages only. /broker-portal is no-index and /fast50 is unlinked on purpose,
+// so neither belongs here.
+const PATHS = [
+  "",
+  "/commercial-loans",
+  "/broker-programs",
+  ...programs.map((p) => `/broker-programs/${p.slug}`),
+  "/partners",
+  "/buyer-questionnaire",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return PATHS.map((path) => ({ url: SITE + path }));
+}

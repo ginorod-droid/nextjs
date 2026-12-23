@@ -10,9 +10,16 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const p = getProgram(slug)
   if (!p) return {}
+  const title = `${p.name} Commercial Loans | Acoma Capital Partners`
+  const description = `${p.name}: ${p.tagline}`
+  const url = `https://www.acomacapitalpartners.com/broker-programs/${p.slug}`
+  // Without its own canonical, a page inherits the homepage's from app/layout.tsx
+  // and tells search engines it is a copy of the homepage.
   return {
-    title: `${p.name} | Deal Desk | Acoma Capital Partners`,
-    description: `${p.name}: ${p.tagline}`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', siteName: 'Acoma Capital Partners', title, description, url, images: [p.image] },
   }
 }
 
