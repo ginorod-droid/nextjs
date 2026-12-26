@@ -2,11 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { STATES } from '../service-area'
 
-// Deals go into the Acoma deal desk. Its answer decides what the broker sees.
+// Deals go into the Acoma deal desk, which also emails Gino. Its answer decides what the broker sees.
 const DESK = 'https://wpgmerahvecnnftyahhz.supabase.co/functions/v1/submit'
-// The Apps Script web app logs the deal to the "Acoma Website Leads" sheet and emails Gino. The desk sends no alerts.
-const NOTICE =
-  'https://script.google.com/macros/s/AKfycbze_jrkesBUQyu4rVUFko2EGoXDhOGw1WiNJ4iGaOuwW7rczi3EjG-F4uIxXYV93Gy4/exec'
 const STORAGE_KEY = 'acoma_broker_portal'
 const FAILED = "That didn't go through. Try again, or call Gino at (720) 772-1327."
 
@@ -123,15 +120,6 @@ export default function DealForm() {
     } catch { setProblem(FAILED); setStatus('idle'); return }
 
     const me = { name: body.brokerName, company: body.brokerCompany || '', phone: body.brokerPhone, email: body.brokerEmail }
-    const amount = ask?.loan || body.loan || body.amount || ''
-    fetch(NOTICE, {
-      method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({
-        formType: 'broker_deal', ...me, website: trap, page: '/broker-portal',
-        dealType: NEEDS.find(([k]) => k === need)[1], amount: amount ? dollars(amount) : 'Not given',
-        buildingType: TYPES.find(([k]) => k === body.type)?.[1] || 'Not asked', credit: body.score || 'Not given',
-      }),
-    }).catch(() => {})
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(me)) } catch {}
     ref.current = ''
     setStatus('done')
