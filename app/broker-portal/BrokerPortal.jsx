@@ -36,7 +36,7 @@ export default function BrokerPortal() {
       <section className="pp-hero">
         <div className="bp-wrap pp-hero-grid">
           <div className="pp-welcome">
-            <h1>Welcome, brokers.<br />Bring us the deal.</h1>
+            <h1>Welcome Brokers<br />Bring us the deal.</h1>
             <p>Tell us what your borrower needs and Gino comes back with a straight answer, usually the same day. When it closes, you get paid.</p>
             <div className="pp-doors">
               <a href="#submit" className="pp-door pp-door-main">Submit a deal</a>
