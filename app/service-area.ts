@@ -1,5 +1,5 @@
 // Acoma does no deals in California or Arizona, so both are left out on purpose.
-const STATES = [
+export const STATES = [
   "Alabama", "Alaska", "Arkansas", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia",
   "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine",
   "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana",

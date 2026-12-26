@@ -1,9 +1,9 @@
-// app/broker-portal/page.jsx — unlisted, no-index. Reached only via the Deal Desk button.
+// app/broker-portal/page.jsx — the brokers' home. In the top menu, but kept out of search engines.
 import BrokerPortal from './BrokerPortal'
 
 export const metadata = {
   title: 'Broker Portal | Acoma Capital Partners',
-  description: 'Submit a commercial deal to the Acoma Deal Desk. For brokers and professionals.',
+  description: 'Send a commercial deal to Acoma Capital Partners. No login needed. For brokers and professionals.',
   robots: { index: false, follow: false },
   alternates: { canonical: 'https://www.acomacapitalpartners.com/broker-portal' },
 }

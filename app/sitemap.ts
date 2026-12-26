@@ -3,7 +3,7 @@ import { programs } from "./broker-programs/shared";
 
 const SITE = "https://www.acomacapitalpartners.com";
 
-// Public pages only. /broker-portal is no-index and /fast50 is unlinked on purpose,
+// Public pages only. /broker-portal is in the menu but no-index, and /fast50 is unlinked on purpose,
 // so neither belongs here.
 const PATHS = [
   "",

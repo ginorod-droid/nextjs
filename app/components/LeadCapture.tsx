@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const NAVY   = "#202A54";
@@ -18,7 +19,11 @@ export default function LeadCapture() {
   const [hp, setHp] = useState(""); // honeypot — bots fill it, humans never see it
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
+  // Brokers filling in a deal on the portal are never interrupted.
+  const quiet = usePathname() === "/broker-portal";
+
   useEffect(() => {
+    if (quiet) return;
     try {
       if (localStorage.getItem(STORAGE_KEY)) return;
     } catch {}
@@ -39,7 +44,7 @@ export default function LeadCapture() {
       clearTimeout(t);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [quiet]);
 
   const dismiss = () => {
     setOpen(false);
@@ -66,7 +71,7 @@ export default function LeadCapture() {
     }
   };
 
-  if (!open) return null;
+  if (!open || quiet) return null;
 
   return (
     <div

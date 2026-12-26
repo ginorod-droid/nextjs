@@ -150,6 +150,13 @@ export default function Home() {
         .hp-sweet { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
         .hp-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
         .hp-stats { display: grid; grid-template-columns: repeat(4,auto); gap: 48px; justify-content: start; }
+        @media (max-width: 1180px) {
+          .hp-nav-links { display: none; }
+          .hp-hamburger { display: block; }
+          .hp-mobile-menu { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #202A54; border-top: 1px solid rgba(255,255,255,0.1); padding: 8px 0; z-index: 99; }
+          .hp-mobile-menu a { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75); text-decoration: none; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+          .hp-mobile-menu a:last-child { border-bottom: none; color: #F6D200; }
+        }
         @media (max-width: 1000px) {
           .hp-programs { grid-template-columns: repeat(2,1fr) !important; }
           .hp-steps { grid-template-columns: repeat(2,1fr) !important; }
@@ -166,11 +173,6 @@ export default function Home() {
           .hp-hardmoney { grid-template-columns: 1fr !important; gap: 48px !important; }
           .hp-about { grid-template-columns: 1fr !important; gap: 48px !important; }
           .hp-contact { grid-template-columns: 1fr !important; gap: 48px !important; }
-          .hp-nav-links { display: none; }
-          .hp-hamburger { display: block; }
-          .hp-mobile-menu { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: #202A54; border-top: 1px solid rgba(255,255,255,0.1); padding: 8px 0; z-index: 99; }
-          .hp-mobile-menu a { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75); text-decoration: none; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-          .hp-mobile-menu a:last-child { border-bottom: none; color: #F6D200; }
         }
       `}</style>
 
@@ -195,7 +197,7 @@ export default function Home() {
             <img src="/acoma-logo-white.png" alt="Acoma Capital Partners" style={{ height: 38, width: "auto", display: "block" }} />
           </a>
           <div className="hp-nav-links">
-            {[["#programs","Programs"],["#sweet-spots","Sweet Spots"],["/commercial-loans","Commercial Loans"],["/broker-programs","Deal Desk"],["/partners","Work With Us"]].map(([h,l]) => (
+            {[["#programs","Programs"],["#sweet-spots","Sweet Spots"],["/commercial-loans","Commercial Loans"],["/broker-programs","Deal Desk"],["/broker-portal","Broker Portal"],["/partners","Work With Us"]].map(([h,l]) => (
               <a key={h} href={h} style={{ fontFamily: P, fontWeight: 600, fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.65)", textDecoration: "none" }}>{l}</a>
             ))}
             <a href="https://calendly.com/acomacapitalpartners/new-meeting" target="_blank" rel="noopener"
@@ -215,6 +217,7 @@ export default function Home() {
             <a href="#sweet-spots" onClick={() => setMobileMenu(false)}>Sweet Spots</a>
             <a href="/commercial-loans" onClick={() => setMobileMenu(false)}>Commercial Loans</a>
             <a href="/broker-programs" onClick={() => setMobileMenu(false)}>Deal Desk</a>
+            <a href="/broker-portal" onClick={() => setMobileMenu(false)}>Broker Portal</a>
             <a href="/partners" onClick={() => setMobileMenu(false)}>Work With Us</a>
             <a href="https://calendly.com/acomacapitalpartners/new-meeting" target="_blank" rel="noopener">Schedule A Call</a>
           </div>

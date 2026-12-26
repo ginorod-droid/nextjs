@@ -149,7 +149,7 @@ export default function DealDesk() {
         </div>
         <div className="bp-wrap dd-hero-cta">
           <div className="bp-cta-row">
-            <a href="/broker-portal" className="bp-btn-yellow">Submit a Deal</a>
+            <a href="/broker-portal" className="bp-btn-yellow">Go to the Broker Portal</a>
             <a href={CAL} target="_blank" rel="noreferrer" className="bp-btn-ghost-white">Schedule A Call</a>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function DealDesk() {
           <h2 className="bp-white">Have a deal in mind? Let&apos;s talk.</h2>
           <p className="bp-muted-white">Send the scenario and get a straight read, usually the same day. Property type, the ask, and a rough credit picture is enough to start.</p>
           <div className="bp-cta-row">
-            <a href="/broker-portal" className="bp-btn-yellow">Submit a Deal</a>
+            <a href="/broker-portal#submit" className="bp-btn-yellow">Submit a Deal</a>
             <a href={CAL} target="_blank" rel="noreferrer" className="bp-btn-green">Schedule A Call</a>
             <a href={EMAIL} className="bp-btn-ghost-white">Email Gino</a>
           </div>

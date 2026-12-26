@@ -147,19 +147,21 @@ const NAV_ITEMS = {
   home:       ['/', 'Home'],
   commercial: ['/commercial-loans', 'Commercial Loans'],
   programs:   ['/broker-programs', 'Deal Desk'],
+  portal:     ['/broker-portal', 'Broker Portal'],
   partners:   ['/partners', 'Work With Us'],
   about:      ['/#about', 'About'],
 }
 
 // Each page shows links to the others, not itself.
 const NAV_SETS = {
-  'commercial-loans': ['home', 'partners', 'programs'],
-  'broker-programs':  ['home', 'commercial', 'partners'],
-  'partners':         ['home', 'commercial'],
+  'commercial-loans': ['home', 'programs', 'portal', 'partners'],
+  'broker-programs':  ['home', 'commercial', 'portal', 'partners'],
+  'broker-portal':    ['home', 'commercial', 'programs', 'partners'],
+  'partners':         ['home', 'commercial', 'portal'],
 }
 
 export function BrokerNav({ current, hideLogo }) {
-  const keys = NAV_SETS[current] || ['home', 'commercial', 'programs', 'partners']
+  const keys = NAV_SETS[current] || ['home', 'commercial', 'programs', 'portal', 'partners']
   return (
     <nav className="bp-nav">
       <div className="bp-wrap bp-nav-row">
@@ -500,10 +502,12 @@ export const bpStyles = `
 .bp-footer-bottom div { font-size:12px; color:rgba(255,255,255,0.2); }
 
 /* MOBILE */
-@media(max-width:820px){
-  .bp-wrap { padding:0 20px; }
+@media(max-width:1000px){
   .bp-nav-links { display:none; }
   .bp-hamburger { display:flex; }
+}
+@media(max-width:820px){
+  .bp-wrap { padding:0 20px; }
   .bp-hero { padding:72px 0 60px; }
   .bp-hub-hero { padding:56px 0; }
   .bp-hero-split { grid-template-columns:1fr; gap:36px; }
