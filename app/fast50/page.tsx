@@ -46,7 +46,7 @@ function DealForm() {
     return (
       <div style={{ textAlign: "center", padding: "40px 8px" }}>
         <div style={{ fontFamily: P, fontWeight: 900, fontSize: 24, color: NAVY, marginBottom: 10 }}>Got it. Thank you.</div>
-        <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.7, color: "#555" }}>Your deal is on our desk. We will come back to you with a read, usually the same day. If it is time-sensitive, call <a href="tel:7207721327" style={{ color: NAVY, fontWeight: 600, textDecoration: "none" }}>(720) 772-1327</a>.</p>
+        <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.7, color: "#555" }}>Your property is on our desk. We will come back to you with a read, usually the same day. If it is time-sensitive, call <a href="tel:7207721327" style={{ color: NAVY, fontWeight: 600, textDecoration: "none" }}>(720) 772-1327</a>.</p>
       </div>
     );
   }
@@ -65,8 +65,8 @@ function DealForm() {
           <label style={lbl}>Property type</label>
           <select style={inp} value={f.ptype} onChange={set("ptype")}>
             <option value="">Select</option>
-            <option>Investment / rental</option>
-            <option>Fix &amp; flip</option>
+            <option>Single-family rental</option>
+            <option>2 to 4 units</option>
             <option>Multifamily (5+)</option>
             <option>Mixed-use</option>
             <option>Office / retail / warehouse</option>
@@ -77,23 +77,22 @@ function DealForm() {
           <label style={lbl}>Purpose</label>
           <select style={inp} value={f.purpose} onChange={set("purpose")}>
             <option value="">Select</option>
-            <option>Purchase</option>
-            <option>Refinance</option>
-            <option>Cash-out</option>
-            <option>Bridge</option>
+            <option>Cash-out refinance</option>
+            <option>Refinance existing loan</option>
+            <option>Other</option>
           </select>
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 14 }}>
         <div><label style={lbl}>Property value</label><input style={inp} value={f.value} onChange={set("value")} placeholder="$" /></div>
-        <div><label style={lbl}>Loan amount</label><input style={inp} value={f.loan} onChange={set("loan")} placeholder="$" /></div>
+        <div><label style={lbl}>Cash you need</label><input style={inp} value={f.loan} onChange={set("loan")} placeholder="$" /></div>
       </div>
       {status === "error" && <p style={{ fontFamily: I, fontSize: 13, color: "#c0392b", marginTop: 14 }}>Name and email are required. If it keeps failing, call (720) 772-1327.</p>}
       <button type="submit" disabled={status === "sending"} style={{ width: "100%", marginTop: 20, fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", background: status === "sending" ? "#8a93a3" : GREEN, color: W, border: "none", padding: "17px", cursor: status === "sending" ? "default" : "pointer" }}>
-        {status === "sending" ? "Sending…" : "Submit Deal →"}
+        {status === "sending" ? "Sending…" : "Submit Property →"}
       </button>
       <p style={{ fontFamily: I, fontSize: 12, lineHeight: 1.6, color: "#8a93a3", marginTop: 14 }}>
-        By submitting you agree we may contact you about your deal. Acoma arranges financing through its network and is not a lender.
+        Fast50 is for commercial property and rentals you do not live in. By submitting you agree we may contact you about your deal. Acoma arranges financing through its network and is not a lender.
       </p>
     </form>
   );
@@ -108,22 +107,22 @@ export default function Fast50() {
   }, []);
 
   const stats: [string, string, string][] = [
-    ["No doc", "No pay stubs or tax returns", YELLOW],
-    ["No credit check", "We qualify the property", GREEN],
-    ["1-day seasoning", "Just took title? Still works", YELLOW],
-    ["Same-day read", "No credit pull to find out", GREEN],
+    ["Up to 50% of as-is value", "Free and clear or under 50% owed", YELLOW],
+    ["No minimum credit score", "Your score is used to set the rate", GREEN],
+    ["1-day title seasoning", "Just took title? You can apply", YELLOW],
+    ["30-year fixed", "No balloon and no extension fees", GREEN],
   ];
 
   const cards: [string, string, string][] = [
-    ["No credit checks", "Your credit is not part of the loan qualifications. There is no credit pull on Fast50, so a thin or bruised file does not sink the deal. We read it off the property and the equity in it, and if the asset works, you are most of the way there.", GREEN],
-    ["1-day title seasoning", "Just picked up the property? You do not have to wait out a seasoning clock. We can work off day-one title to pull your equity or refinance, which keeps your capital moving instead of parked.", YELLOW],
-    ["A fast, honest read", "Send us the deal and we come back with a straight answer, usually the same day. No credit pull just to see where you stand, and no runaround while a committee thinks it over.", BLUE],
+    ["Wholesalers who paid cash", "You bought with cash to lock up the deal, and now that money is sitting in the deed. Fast50 can pull up to half of the as-is value back out as early as one day after closing. It works best on a property you plan to hold or rent, because a prepay penalty applies if you sell or refinance in the first five years. We walk through that cost with you before you apply.", GREEN],
+    ["Investors done with short-term money", "Six and twelve month hard money comes with a clock, extension fees and a balloon at the end. Fast50 is a 30-year fixed loan with no balloon, so the loan matches how long you actually hold the property. It covers single-family rentals through four units, multifamily, mixed-use and commercial property.", YELLOW],
+    ["Heirs who need cash now", "You inherited a rental or a commercial building, and the bank turned you down over credit. Fast50 has no minimum credit score, and your score is used to set the rate. You can apply one day after the property is in your name. It costs more than a bank loan, so before you sign anything we show you the rate, the points, the prepay and the cash you walk away with. A house you plan to live in does not qualify.", BLUE],
   ];
 
   const steps: [string, string, string, string][] = [
-    ["01", "Send the deal", "Use the short form below or call. Address, rough numbers, and what you are trying to do. That is enough to start.", YELLOW],
-    ["02", "Get your read", "Usually the same day. We tell you what we can do on it and what it takes to get to closing.", GREEN],
-    ["03", "Close and move", "We line up the capital through our network and get you to the table so you can move on to the next one.", BLUE],
+    ["01", "Send the property", "The address, what you think it is worth, what you owe on it and how much cash you need. That is enough to start.", YELLOW],
+    ["02", "Get your read", "Usually the same day. We tell you what Fast50 can do and what it costs. If another program fits you better, we say so.", GREEN],
+    ["03", "Close and get funded", "We take your file to the underwriters and work with you through closing.", BLUE],
   ];
 
   return (
@@ -159,17 +158,16 @@ export default function Fast50() {
           <img src="/hero.jpeg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", opacity: 0.3 }} />
         </div>
         <div style={{ position: "relative", zIndex: 2, maxWidth: 1200, margin: "0 auto", padding: "70px 40px 84px", width: "100%" }}>
-          <p style={{ fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.25em", textTransform: "uppercase", color: W, marginBottom: 10 }}>Fast50 · Capital For Investors &amp; Wholesalers · Nationwide</p>
+          <p style={{ fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.25em", textTransform: "uppercase", color: W, marginBottom: 10 }}>Fast50 · Cash Out Of Property You Own · Nationwide</p>
           <p style={{ fontFamily: I, fontSize: 13, letterSpacing: "0.04em", color: "rgba(255,255,255,.55)", marginBottom: 26 }}>Except California and Arizona</p>
           <h1 className="f50-h1" style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(40px,6.6vw,84px)", lineHeight: 1.0, color: W, marginBottom: 30, letterSpacing: "-0.02em", maxWidth: 940 }}>
-            Funding that moves as fast as <span style={{ color: YELLOW }}>your deal does.</span>
+            Own it free and clear? <span style={{ color: YELLOW }}>Pull your cash out.</span>
           </h1>
           <p style={{ fontFamily: I, fontSize: 19, lineHeight: 1.7, color: "rgba(255,255,255,.78)", maxWidth: 660, marginBottom: 40 }}>
-            Fast50 is built for investors and wholesalers who have to close now. We read the deal off the property and the equity in it, so there are no pay stubs, no tax returns, and no credit check between you and the money.
+            Fast50 is a 30-year fixed loan against commercial property or a rental you own outright, or owe less than half its value on. The underwriters lend on today&apos;s as-is value, there is no minimum credit score, and you can apply one day after you take title.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 60 }}>
-            <a href="#submit-deal" style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", background: GREEN, color: W, padding: "18px 40px", textDecoration: "none" }}>Submit Your Deal →</a>
-            <a href={CAL} target="_blank" rel="noopener" style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", border: "2px solid rgba(255,255,255,0.45)", color: W, padding: "16px 40px", textDecoration: "none" }}>Schedule A Call →</a>
+            <a href="#submit-deal" style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", background: GREEN, color: W, padding: "18px 40px", textDecoration: "none" }}>Submit Your Property →</a>
           </div>
           <div className="f50-stats">
             {stats.map(([big, small, c], i) => (
@@ -184,14 +182,14 @@ export default function Fast50() {
 
       {/* RULE */}
       <div style={{ background: NAVY, borderTop: `3px solid ${YELLOW}`, borderBottom: `3px solid ${YELLOW}`, padding: "18px 0" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px", fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,.75)", textAlign: "center" }}>Fast capital for the deal that has to close now</div>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px", fontFamily: P, fontWeight: 700, fontSize: 13, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(255,255,255,.75)", textAlign: "center" }}>More ways to get to the money in your property</div>
       </div>
 
       {/* PITCH */}
       <section style={{ background: W, padding: "92px 0" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
-          <p style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: GREEN, marginBottom: 16 }}>Why investors use Fast50</p>
-          <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(28px,4vw,42px)", color: NAVY, lineHeight: 1.1, letterSpacing: "-0.01em", maxWidth: 760, marginBottom: 54 }}>Built for the deal the bank is too slow to see.</h2>
+          <p style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: GREEN, marginBottom: 16 }}>Who uses Fast50</p>
+          <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(28px,4vw,42px)", color: NAVY, lineHeight: 1.1, letterSpacing: "-0.01em", maxWidth: 760, marginBottom: 54 }}>Built for owners with equity and a reason to use it now.</h2>
           <div className="f50-grid3">
             {cards.map(([t, body, c], i) => (
               <div key={i} style={{ background: "#f7f8fb", borderTop: `5px solid ${c}`, padding: "34px 30px" }}>
@@ -203,11 +201,22 @@ export default function Fast50() {
         </div>
       </section>
 
+      {/* WHAT IT COSTS */}
+      <section style={{ background: "#f7f8fb", padding: "88px 0" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
+          <p style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: GREEN, marginBottom: 16 }}>What it costs</p>
+          <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(26px,3.6vw,38px)", color: NAVY, lineHeight: 1.1, marginBottom: 24, maxWidth: 760 }}>You see the whole cost before you commit.</h2>
+          <p style={{ fontFamily: I, fontSize: 16, lineHeight: 1.8, color: "#3a4668", maxWidth: 820 }}>
+            Fast50 rates run above bank and standard rental loan rates, because the program says yes to owners those lenders turn away. The underwriters pull credit, and your score is part of how the rate is set. Broker points are paid at closing, and a prepay penalty applies for the first five years, starting at 5% and stepping down each year. Before you sign, you get one page with your rate, points, prepay schedule, monthly payment and cash to you. If another program in our lineup costs you less, we tell you.
+          </p>
+        </div>
+      </section>
+
       {/* HOW IT WORKS */}
       <section style={{ background: NAVY, padding: "88px 0" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
           <p style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.2em", textTransform: "uppercase", color: YELLOW, marginBottom: 16 }}>How it works</p>
-          <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(26px,3.6vw,38px)", color: W, lineHeight: 1.1, marginBottom: 50 }}>Three steps from deal to close.</h2>
+          <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: "clamp(26px,3.6vw,38px)", color: W, lineHeight: 1.1, marginBottom: 50 }}>From your property to your cash.</h2>
           <div className="f50-grid3">
             {steps.map(([n, t, body, c], i) => (
               <div key={i}>
@@ -225,13 +234,13 @@ export default function Fast50() {
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
           <div className="f50-submit">
             <div style={{ background: W, padding: "40px 38px", boxShadow: "0 1px 3px rgba(32,42,84,.1)" }}>
-              <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: 30, color: NAVY, marginBottom: 8 }}>Put the deal on our desk</h2>
-              <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.7, color: "#5b667d", marginBottom: 28 }}>Tell us about the property. We will come back with a read, usually the same day.</p>
+              <h2 style={{ fontFamily: P, fontWeight: 900, fontSize: 30, color: NAVY, marginBottom: 8 }}>Put the property on our desk</h2>
+              <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.7, color: "#5b667d", marginBottom: 28 }}>Tell us about the property and what you need. We come back with a read, usually the same day.</p>
               <DealForm />
             </div>
             <div style={{ paddingTop: 8 }}>
               <h3 style={{ fontFamily: P, fontWeight: 800, fontSize: 21, color: NAVY, marginBottom: 14 }}>Prefer to talk it through?</h3>
-              <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.75, color: "#3a4668", marginBottom: 24 }}>Get Gino on the phone and walk the deal. No middlemen, no script. If it is time-sensitive, call and we will give you a read on the spot.</p>
+              <p style={{ fontFamily: I, fontSize: 15, lineHeight: 1.75, color: "#3a4668", marginBottom: 24 }}>Get Gino on the phone and walk the property. If it is time-sensitive, call and we will give you a read on the spot.</p>
               <a href={CAL} target="_blank" rel="noopener" style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", background: GREEN, color: W, padding: "16px 34px", textDecoration: "none", display: "inline-block" }}>Schedule A Call →</a>
               <p style={{ fontFamily: P, fontWeight: 600, fontSize: 15, color: NAVY, marginTop: 22 }}>Or call <a href="tel:7207721327" style={{ color: GREEN, textDecoration: "none" }}>(720) 772-1327</a></p>
             </div>
@@ -253,7 +262,7 @@ export default function Fast50() {
             </div>
           </div>
           <p style={{ fontFamily: I, fontSize: 12, lineHeight: 1.7, color: "rgba(255,255,255,.35)", maxWidth: 860, marginBottom: 22 }}>
-            Acoma Capital Partners arranges financing through its lending network and is not a lender. Loans are for commercial and investment property only. Programs, terms and eligibility are subject to underwriting approval and may change without notice.
+            Acoma Capital Partners arranges financing through its lending network and is not a lender. Fast50 is a business-purpose loan for commercial property and non-owner-occupied rentals only. It is not available for a home you live in. Programs, terms and eligibility are subject to underwriting approval and may change without notice.
           </p>
           <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <p style={{ fontFamily: I, fontSize: 12, color: "rgba(255,255,255,.2)" }}>© 2026 Acoma Capital Partners, Inc. · CO Real Estate License EC.100052724</p>

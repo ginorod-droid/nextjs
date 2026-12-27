@@ -448,10 +448,10 @@ export default function Home() {
                 Wholesalers,<br />This One Is For You
               </h2>
               <p style={{ fontFamily: I, fontSize: 18, lineHeight: 1.8, color: "rgba(255,255,255,0.92)", marginBottom: 20 }}>
-                Buy the property. Get your capital back out. Move on to the next deal. Fast50 goes up to 50 percent of the property&apos;s value on single-family and 1&ndash;4 unit investment properties, with just one day of title seasoning.
+                Buy the property. Get your capital back out. Move on to the next deal. Fast50 goes up to 50 percent of the property&apos;s as-is value on rentals and commercial property you own free and clear, or owe less than half its value on, with just one day of title seasoning.
               </p>
               <p style={{ fontFamily: I, fontSize: 18, lineHeight: 1.8, color: "rgba(255,255,255,0.92)", marginBottom: 0 }}>
-                Close on a property this week, and you could borrow against it one day after closing. Why leave your cash tied up in one property when you could be working on your next deal? There is no minimum credit score requirement either. The deal carries the loan.
+                Close on a property this week, and you could borrow against it one day after closing. Why leave your cash tied up in one property when you could be working on your next deal? There is no minimum credit score either. The underwriters do pull credit, and your score helps set the rate.
               </p>
             </div>
 
@@ -460,7 +460,7 @@ export default function Home() {
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: "13px 36px" }}>
                 {[
                   "Up to 50% LTV",
-                  "Single-family and 1–4 unit investment properties: $75K–$2MM",
+                  "Single-family and 1–4 unit rentals you do not live in: $75K–$2MM",
                   "Multifamily, mixed-use and commercial properties: $100K–$5MM",
                   "30-year loan options",
                   "No minimum credit score",
@@ -482,7 +482,7 @@ export default function Home() {
             <div style={{ textAlign: "center", maxWidth: 760, margin: "0 auto" }}>
               <h3 style={{ fontFamily: P, fontWeight: 900, fontSize: 24, color: W, marginBottom: 12 }}>Keep your capital working.</h3>
               <p style={{ fontFamily: I, fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,0.82)", marginBottom: 32 }}>
-                Whether you&apos;re a wholesaler, cash buyer, fix-and-flip investor or building a rental portfolio, access to capital can be the difference between buying your next property and watching someone else buy it.
+                Whether you&apos;re a wholesaler, a cash buyer, an investor done with short-term money or building a rental portfolio, access to capital can be the difference between buying your next property and watching someone else buy it.
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
                 <a href="#submit-deal" style={{ fontFamily: P, fontWeight: 700, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", background: YELLOW, color: NAVY, padding: "18px 40px", textDecoration: "none" }}>
