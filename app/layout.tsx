@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import LeadCapture from "./components/LeadCapture";
 import { AREA_SERVED } from "./service-area";
@@ -21,6 +22,9 @@ export const viewport: Viewport = {
 };
 
 const SITE = "https://www.acomacapitalpartners.com";
+
+// Google Analytics 4 measurement ID for acomacapitalpartners.com
+const GA_ID = "G-CLJ906WGGL";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -105,6 +109,18 @@ export default function RootLayout({
         />
         {children}
         <LeadCapture />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}');
+          `}
+        </Script>
       </body>
     </html>
   );
