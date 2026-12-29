@@ -219,6 +219,15 @@ export function BrokerFooter() {
             <p>Program terms are indicative, subject to change, and do not constitute a commitment to lend. All loans are subject to underwriting, credit approval, property eligibility, and applicable regulations. Acoma Capital Partners, Inc. arranges commercial financing through third-party capital providers and is not a bank. Acoma Capital Partners, Inc. — A Colorado Real Estate Company | License # EC.100052724</p>
           </div>
         </div>
+        <div className="bp-footer-legal">
+          <div className="bp-wrap">
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms-of-use">Terms of Use</a>
+            <a href="/financial-disclaimer">Financial Disclaimer</a>
+            <a href="/ai-disclosure">AI Disclosure</a>
+            <a href="/customer-care">Customer Care</a>
+          </div>
+        </div>
         <div className="bp-footer-bottom"><div className="bp-wrap">© 2026 Acoma Capital Partners, Inc.</div></div>
       </footer>
     </>
@@ -498,6 +507,10 @@ export const bpStyles = `
 .bp-footer-links a:hover { color:#F6D200; }
 .bp-footer-note { border-top:1px solid rgba(255,255,255,0.06); padding:24px 0; }
 .bp-footer-note p { font-size:11px; color:rgba(255,255,255,0.28); line-height:1.7; max-width:1000px; }
+.bp-footer-legal { border-top:1px solid rgba(255,255,255,0.06); padding:20px 0; }
+.bp-footer-legal .bp-wrap { display:flex; flex-wrap:wrap; gap:24px; }
+.bp-footer-legal a { font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; font-weight:600; }
+.bp-footer-legal a:hover { color:#F6D200; }
 .bp-footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding:20px 0; }
 .bp-footer-bottom div { font-size:12px; color:rgba(255,255,255,0.2); }
 

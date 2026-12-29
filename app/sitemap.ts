@@ -13,6 +13,11 @@ const PATHS = [
   "/commercial-loan-questions",
   "/partners",
   "/buyer-questionnaire",
+  "/privacy-policy",
+  "/terms-of-use",
+  "/financial-disclaimer",
+  "/ai-disclosure",
+  "/customer-care",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
