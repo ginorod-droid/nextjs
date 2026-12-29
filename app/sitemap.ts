@@ -18,6 +18,8 @@ const PATHS = [
   "/financial-disclaimer",
   "/ai-disclosure",
   "/customer-care",
+  "/fair-housing",
+  "/accessibility",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

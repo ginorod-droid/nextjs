@@ -38,6 +38,7 @@ export default function PrivacyPolicy() {
 
       <h2>Automatically Collected Information</h2>
       <p>{"Information about your computer hardware and software may be automatically collected by ACP. This information can include: your IP address, browser type, domain names, access times and referring website addresses. This information is used for the operation of the service, to maintain quality of the service, and to provide general statistics regarding use of the ACP website."}</p>
+      <p>{"We use Google Analytics to understand how visitors use our site. Google Analytics collects standard usage information through cookies and similar technologies, in a form that does not directly identify you. You can learn more about how Google handles this data at policies.google.com/privacy, and you can opt out using the Google Analytics opt-out browser add-on."}</p>
 
       <h2>Use of Cookies</h2>
       <p>{"The ACP website may use \u201ccookies\u201d to help you personalize your online experience. A cookie is a text file that is placed on your hard disk by a web page server. Cookies cannot be used to run programs or deliver viruses to your computer. Cookies are uniquely assigned to you, and can only be read by a web server in the domain that issued the cookie to you."}</p>

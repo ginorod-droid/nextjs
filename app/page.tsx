@@ -793,7 +793,7 @@ export default function Home() {
           <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <p style={{ fontFamily: I, fontSize: 12, color: "rgba(255,255,255,0.2)" }}>© 2026 Acoma Capital Partners, Inc.</p>
             <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
-              {[["/privacy-policy","Privacy Policy"],["/terms-of-use","Terms of Use"],["/financial-disclaimer","Financial Disclaimer"],["/ai-disclosure","AI Disclosure"],["/customer-care","Customer Care"]].map(([h,l]) => (
+              {[["/privacy-policy","Privacy Policy"],["/terms-of-use","Terms of Use"],["/financial-disclaimer","Financial Disclaimer"],["/ai-disclosure","AI Disclosure"],["/customer-care","Customer Care"],["/fair-housing","Fair Housing"],["/accessibility","Accessibility"]].map(([h,l]) => (
                 <a key={h} href={h} style={{ fontFamily: I, fontSize: 12, color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{l}</a>
               ))}
             </div>

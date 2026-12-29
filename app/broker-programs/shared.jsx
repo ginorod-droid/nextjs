@@ -226,6 +226,8 @@ export function BrokerFooter() {
             <a href="/financial-disclaimer">Financial Disclaimer</a>
             <a href="/ai-disclosure">AI Disclosure</a>
             <a href="/customer-care">Customer Care</a>
+            <a href="/fair-housing">Fair Housing</a>
+            <a href="/accessibility">Accessibility</a>
           </div>
         </div>
         <div className="bp-footer-bottom"><div className="bp-wrap">© 2026 Acoma Capital Partners, Inc.</div></div>
