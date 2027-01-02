@@ -80,7 +80,7 @@ export default function CostOfFastMoneyPage() {
       {/* VIDEO SLOT */}
       <section>
         <div className="bp-wrap">
-          <div className="ar-player">
+          <div className="ar-player" style={{ background: "linear-gradient(135deg, rgba(32,42,84,0.70), rgba(17,24,58,0.78)), url('/deal-closing.jpg') center/cover" }}>
             <span className="ar-ribbon">Premieres Jan 8</span>
             <div className="ar-play" aria-hidden="true"><span /></div>
             <div className="ar-player-bar" />

@@ -38,9 +38,9 @@ const SHOWS = [
 ]
 
 const EPISODES = [
-  { n: '01', date: 'Jan 11', title: 'It Started With a Cash Advance', dek: 'Why owners reach for an MCA, and what the money starts to cost.' },
-  { n: '02', date: 'Jan 13', title: 'The Domino Effect',             dek: 'How a cash-flow problem turns into a credit problem.' },
-  { n: '03', date: 'Jan 15', title: 'A $1.2 Million Property on the Line', dek: 'What happens when the pressure reaches the property itself.' },
+  { n: '01', date: 'Jan 11', title: 'It Started With a Cash Advance', dek: 'Why owners reach for an MCA, and what the money starts to cost.', img: '/program-bank-statement.jpg' },
+  { n: '02', date: 'Jan 13', title: 'The Domino Effect',             dek: 'How a cash-flow problem turns into a credit problem.', img: '/program-lite-doc.jpg' },
+  { n: '03', date: 'Jan 15', title: 'A $1.2 Million Property on the Line', dek: 'What happens when the pressure reaches the property itself.', img: '/program-no-doc.jpg' },
 ]
 
 const tvStyles = `
@@ -118,7 +118,7 @@ export default function ACPTVPage() {
       <BrokerNav current="acptv" />
 
       {/* MASTHEAD */}
-      <section className="tv-masthead">
+      <section className="tv-masthead" style={{ background: "linear-gradient(rgba(32,42,84,0.88), rgba(32,42,84,0.95)), url('/hero.jpeg') center/cover" }}>
         <div className="bp-wrap">
           <span className="tv-eyebrow">An Acoma Capital Partners Media Network</span>
           <h1 className="tv-mast-h1">ACP TV</h1>
@@ -134,7 +134,7 @@ export default function ACPTVPage() {
       {/* NOW FEATURED — LEAD SEGMENT */}
       <section className="tv-lead">
         <div className="bp-wrap tv-lead-grid">
-          <div className="tv-player">
+          <div className="tv-player" style={{ background: "linear-gradient(135deg, rgba(32,42,84,0.70), rgba(17,24,58,0.78)), url('/deal-closing.jpg') center/cover" }}>
             <span className="tv-ribbon">Premieres Jan 8</span>
             <div className="tv-play" aria-hidden="true"><span /></div>
             <div className="tv-player-bar" />
@@ -169,7 +169,7 @@ export default function ACPTVPage() {
           <div className="tv-eps-grid">
             {EPISODES.map((e) => (
               <article key={e.n} className="tv-ep">
-                <div className="tv-ep-thumb"><span className="tv-ep-date">Premieres {e.date}</span></div>
+                <div className="tv-ep-thumb" style={{ background: `linear-gradient(to top, rgba(32,42,84,0.45), rgba(32,42,84,0.10)), url('${e.img}') center/cover` }}><span className="tv-ep-date">Premieres {e.date}</span></div>
                 <div className="tv-ep-body">
                   <span className="tv-ep-n">Episode {e.n}</span>
                   <h3 className="tv-ep-title">{e.title}</h3>
