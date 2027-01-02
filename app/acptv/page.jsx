@@ -1,47 +1,43 @@
 // app/acptv/page.jsx
-// ACP TV — Acoma's owned media destination, built as a light editorial
-// media network (cream / slate / olive sub-brand) inside the site shell.
-// Unlinked from nav/footer/sitemap until Gino approves public launch.
-// Story out front, financing behind it. Honest placeholders only: no play
-// buttons over unavailable video, no invented YouTube URLs.
-import { bpStyles, BrokerNav, BrokerFooter, CAL } from '../broker-programs/shared'
+// ACP TV — Acoma's owned documentary network. A standalone destination with
+// its own chrome, identity and layout, deliberately distinct from the lending
+// site. Cues taken from the documentary key art: deep ink, cream, olive,
+// condensed Bebas display. Unlinked from the main site nav/sitemap until
+// Gino approves public launch. Honest placeholders only.
+import Link from 'next/link'
+import { CAL } from '../broker-programs/shared'
 
 export const metadata = {
   title: 'ACP TV — An Acoma Capital Partners Media Network',
   description:
-    'Real stories. Real challenges. A different perspective on commercial financing. ACP TV explores the stories behind commercial real estate financing through short documentaries, educational features and articles.',
+    'Short documentaries about the money problems nobody explains until it is too late. ACP TV tells the stories behind commercial real estate financing, then shows what the people living them can do next.',
   alternates: { canonical: '/acptv' },
   openGraph: {
     type: 'website',
     url: 'https://www.acomacapitalpartners.com/acptv',
     siteName: 'Acoma Capital Partners',
     title: 'ACP TV — An Acoma Capital Partners Media Network',
-    description:
-      'Real stories. Real challenges. A different perspective on commercial financing.',
+    description: 'Short documentaries about the money problems nobody explains until it is too late.',
   },
 }
 
-// Season One — The Other Side of Capital.
-// Program match kept INTERNAL only (do not surface on public cards):
-// Jan Cost of Fast Money → equity-based refi | Feb Deal a Bank Couldn't Close → No Doc/Bank Statement |
-// Mar Good Properties Bad Credit → DSCR | Apr Hidden Cost of Short-Term Capital → permanent refi |
-// May Inherited Real Estate → Silver Tsunami/sale | Jun Cash Buyer Wins Again → Fast50 |
-// Jul Tax Returns → Bank Statement | Aug Landlord Couldn't Retire → Silver Tsunami |
-// Sep Balloon Payment → bridge/refi takeout | Oct Outgrew Its Building → owner-occupied purchase |
-// Nov Property Rich Cash Poor → Fast50 cash-out | Dec The Second Chance → DSCR/Bank Statement.
-const SHOWS = [
-  { month: 'January',   title: 'The Cost of Fast Money',                         problem: 'A business owner buried under a merchant cash advance.',   status: 'Now Featured', featured: true },
-  { month: 'February',  title: "The Deal a Bank Couldn't Close",                  problem: 'A clean deal the bank turned down anyway.' },
-  { month: 'March',     title: 'When Good Properties Have Bad Credit',            problem: 'A strong building behind a damaged credit score.' },
-  { month: 'April',     title: 'The Hidden Cost of Short-Term Capital',           problem: 'Trapped in a refinance-and-maturity cycle.' },
-  { month: 'May',       title: 'When Inherited Real Estate Becomes a Burden',     problem: 'Heirs holding property they cannot carry.' },
-  { month: 'June',      title: 'The Cash Buyer Wins Again',                       problem: 'Losing every deal to all-cash offers.' },
-  { month: 'July',      title: "When the Tax Returns Don't Tell the Whole Story", problem: 'Self-employed income the returns hide.' },
-  { month: 'August',    title: "The Landlord Who Couldn't Retire",               problem: 'Decades of equity he cannot reach.' },
-  { month: 'September', title: 'When the Balloon Payment Comes Due',              problem: 'A maturity with no refinance in sight.' },
-  { month: 'October',   title: 'The Business That Outgrew Its Building',          problem: 'A company that needs a bigger home.' },
-  { month: 'November',  title: 'Property Rich, Cash Poor',                        problem: 'All equity, no working capital.' },
-  { month: 'December',  title: 'The Second Chance',                               problem: 'Rebuilding after a credit event.' },
+// Season One — monthly schedule. Program match kept INTERNAL (never surfaced):
+// Jan equity refi · Feb No Doc/Bank Statement · Mar DSCR · Apr permanent refi ·
+// May Silver Tsunami/sale · Jun Fast50 · Jul Bank Statement · Aug Silver Tsunami ·
+// Sep bridge/refi takeout · Oct owner-occupied purchase · Nov Fast50 cash-out · Dec DSCR/Bank Statement.
+const SEASON = [
+  { month: 'Jan', title: 'The Cost of Fast Money',                         now: true },
+  { month: 'Feb', title: "The Deal a Bank Couldn't Close" },
+  { month: 'Mar', title: 'When Good Properties Have Bad Credit' },
+  { month: 'Apr', title: 'The Hidden Cost of Short-Term Capital' },
+  { month: 'May', title: 'When Inherited Real Estate Becomes a Burden' },
+  { month: 'Jun', title: 'The Cash Buyer Wins Again' },
+  { month: 'Jul', title: "When the Tax Returns Don't Tell the Whole Story" },
+  { month: 'Aug', title: "The Landlord Who Couldn't Retire" },
+  { month: 'Sep', title: 'When the Balloon Payment Comes Due' },
+  { month: 'Oct', title: 'The Business That Outgrew Its Building' },
+  { month: 'Nov', title: 'Property Rich, Cash Poor' },
+  { month: 'Dec', title: 'The Second Chance' },
 ]
 
 const EPISODES = [
@@ -50,243 +46,249 @@ const EPISODES = [
   { art: '/acptv-ep3.png', title: 'A $1.2 Million Property on the Line', date: 'January 15' },
 ]
 
-const tvStyles = `
-#tv { background:#F0E8D8; color:#2b3b44; font-family:'Poppins',sans-serif; }
-#tv *, #tv *::before, #tv *::after { box-sizing:border-box; }
-#tv .tvw { max-width:1200px; margin:0 auto; padding:0 40px; }
-#tv section { border:none; }
-#tv h1,#tv h2,#tv h3,#tv p { margin:0; }
+const css = `
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-/* WELCOME */
-.tv-welcome { background:#F0E8D8; padding:72px 0 64px; }
-.tv-welcome-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
-.tv-eyebrow { font-size:12px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#37515F; opacity:0.72; margin-bottom:18px; }
-.tv-wordmark { font-size:clamp(58px,10vw,118px); font-weight:900; letter-spacing:-0.04em; line-height:0.88; color:#37515F; text-transform:uppercase; }
-.tv-wordmark span { color:#B8BB90; }
-.tv-welcome-lead { margin-top:24px; font-size:19px; font-weight:600; line-height:1.5; color:#37515F; max-width:30ch; }
-.tv-welcome-body { margin-top:16px; font-size:15px; line-height:1.75; color:#5a6b73; max-width:46ch; }
-.tv-welcome-invite { margin-top:26px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
-.tv-invite-line { font-size:14px; font-style:italic; color:#37515F; }
-.tv-btn { display:inline-block; padding:14px 30px; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; }
-.tv-btn-olive { background:#B8BB90; color:#2b3b44; }
-.tv-btn-olive:hover { background:#a7ab7c; }
-.tv-btn-slate { background:#37515F; color:#fff; }
-.tv-btn-slate:hover { background:#2b404b; }
-.tv-btn-ghost { border:2px solid #37515F; color:#37515F; padding:12px 28px; }
-.tv-btn-ghost:hover { background:#37515F; color:#fff; }
+#acptv { --ink:#15222A; --slate:#37515F; --cream:#F0E8D8; --paper:#FBF8F1; --olive:#B8BB90; --muted:#6f7d84;
+  font-family:'Montserrat',system-ui,sans-serif; color:var(--slate); background:var(--cream); line-height:1.6; }
+#acptv *, #acptv *::before, #acptv *::after { box-sizing:border-box; margin:0; padding:0; }
+#acptv a { text-decoration:none; color:inherit; }
+#acptv .wrap { max-width:1180px; margin:0 auto; padding:0 36px; }
+#acptv .bebas { font-family:'Bebas Neue',sans-serif; font-weight:400; letter-spacing:0.01em; }
 
-.tv-welcome-media { position:relative; aspect-ratio:4/3; background:#37515F; display:flex; align-items:center; justify-content:center; flex-direction:column; }
-.tv-welcome-media::after { content:''; position:absolute; top:14px; left:14px; right:-14px; bottom:-14px; border:2px solid #B8BB90; z-index:-1; }
-.tv-media-note { font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.55); }
-.tv-media-sub { margin-top:8px; font-size:13px; color:rgba(255,255,255,0.4); }
+/* HEADER */
+#acptv .tvh { position:sticky; top:0; z-index:50; background:rgba(21,34,42,0.96); backdrop-filter:blur(8px); }
+#acptv .tvh-row { display:flex; align-items:center; justify-content:space-between; height:64px; }
+#acptv .tvh-logo { font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1; color:var(--cream); letter-spacing:0.04em; }
+#acptv .tvh-logo em { color:var(--olive); font-style:normal; }
+#acptv .tvh-nav { display:flex; align-items:center; gap:30px; }
+#acptv .tvh-nav a { font-size:13px; font-weight:600; color:rgba(240,232,216,0.72); }
+#acptv .tvh-nav a:hover { color:var(--cream); }
+#acptv .tvh-talk { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.06em; color:var(--ink); background:var(--olive); padding:9px 20px 7px; }
+#acptv .tvh-talk:hover { background:#c7caa1; }
+
+/* HERO */
+#acptv .hero { background:var(--ink); color:var(--cream); padding:74px 0 0; overflow:hidden; }
+#acptv .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+#acptv .hero-kicker { font-size:13px; font-weight:600; letter-spacing:0.02em; color:var(--olive); margin-bottom:26px; }
+#acptv .hero-word { font-family:'Bebas Neue',sans-serif; font-size:clamp(96px,17vw,210px); line-height:0.82; letter-spacing:0.01em; color:var(--cream); }
+#acptv .hero-word em { color:var(--olive); font-style:normal; }
+#acptv .hero-line { font-size:clamp(19px,2.3vw,26px); font-weight:500; line-height:1.4; color:#dfe6e2; max-width:24ch; margin:30px 0 0; }
+#acptv .hero-sub { font-size:15px; color:rgba(223,230,226,0.6); margin-top:14px; }
+#acptv .hero-art { position:relative; margin-bottom:-60px; }
+#acptv .hero-art img { width:100%; display:block; box-shadow:0 40px 90px rgba(0,0,0,0.5); }
+#acptv .hero-art::before { content:''; position:absolute; inset:0 -18px -18px 0; border:2px solid var(--olive); z-index:-1; }
+#acptv .hero-tag { display:inline-block; position:absolute; top:18px; left:0; background:var(--olive); color:var(--ink); font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.08em; padding:7px 16px 5px; }
 
 /* FEATURED */
-.tv-featured { background:#fff; padding:76px 0; }
-.tv-sec-label { font-size:12px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#B8BB90; margin-bottom:12px; }
-.tv-sec-label b { color:#37515F; font-weight:800; }
-.tv-featured-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:52px; align-items:center; }
-.tv-poster { position:relative; }
-.tv-poster img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; box-shadow:0 24px 60px rgba(55,81,95,0.22); }
-.tv-poster-bar { position:absolute; left:0; bottom:-6px; width:120px; height:6px; background:#B8BB90; }
-#tv .tv-feat-title { font-size:clamp(28px,3.6vw,44px); font-weight:900; letter-spacing:-0.02em; line-height:1.08; color:#37515F; margin:14px 0 16px; }
-.tv-feat-desc { font-size:16px; line-height:1.8; color:#55666e; margin-bottom:20px; }
-.tv-feat-actions { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
-.tv-feat-pending { font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#8a99a0; }
-.tv-disclosure { font-size:12px; line-height:1.6; color:#8a99a0; max-width:52ch; border-left:3px solid #B8BB90; padding-left:14px; }
+#acptv .feat { background:var(--cream); padding:96px 0 92px; }
+#acptv .feat-head { max-width:760px; margin-bottom:54px; }
+#acptv .feat-now { font-size:13px; font-weight:700; color:var(--olive); margin-bottom:14px; }
+#acptv .feat-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,6vw,76px); line-height:0.94; color:var(--ink); letter-spacing:0.01em; margin-bottom:22px; }
+#acptv .feat-desc { font-size:18px; line-height:1.7; color:var(--slate); max-width:66ch; }
+#acptv .feat-actions { display:flex; align-items:center; gap:26px; margin-top:28px; flex-wrap:wrap; }
+#acptv .btn-ink { font-family:'Bebas Neue',sans-serif; font-size:21px; letter-spacing:0.05em; color:var(--cream); background:var(--slate); padding:13px 30px 10px; display:inline-block; }
+#acptv .btn-ink:hover { background:var(--ink); }
+#acptv .feat-when { font-size:14px; font-weight:600; color:var(--muted); }
 
-/* EPISODES */
-.tv-eps { background:#F0E8D8; padding:72px 0; }
-.tv-eps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:34px; }
-.tv-ep img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-.tv-ep-cap { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:14px 2px 0; }
-.tv-ep-ord { font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#37515F; }
-.tv-ep-date { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#97824f; }
+#acptv .eps { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+#acptv .ep figure { overflow:hidden; background:var(--ink); }
+#acptv .ep img { width:100%; display:block; transition:transform .5s ease; }
+#acptv .ep:hover img { transform:scale(1.04); }
+#acptv .ep figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:16px 2px 0; }
+#acptv .ep-t { font-size:14px; font-weight:700; color:var(--slate); }
+#acptv .ep-d { font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
 
-/* SHOWS */
-.tv-shows { background:#fff; padding:76px 0; }
-.tv-shows-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:36px; }
-#tv .tv-shows-h2 { font-size:clamp(26px,3.4vw,42px); font-weight:900; letter-spacing:-0.02em; color:#37515F; }
-.tv-shows-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.tv-show { background:#F0E8D8; padding:24px 24px 20px; border-left:4px solid #B8BB90; display:flex; flex-direction:column; }
-.tv-show-feat { border-left-color:#37515F; background:#eef0e4; }
-.tv-show-month { font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#97824f; margin-bottom:10px; }
-#tv .tv-show-title { font-size:19px; font-weight:900; letter-spacing:-0.01em; line-height:1.14; color:#37515F; margin-bottom:9px; }
-.tv-show-problem { font-size:14px; line-height:1.6; color:#5a6b73; margin-bottom:16px; flex:1; }
-.tv-show-foot { border-top:1px solid rgba(55,81,95,0.12); padding-top:12px; }
-.tv-show-status { font-size:11px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#8a99a0; }
-.tv-show-status.live { color:#37515F; }
+#acptv .disc { margin-top:40px; font-size:12.5px; line-height:1.7; color:var(--muted); max-width:70ch; }
 
-/* ANCHOR + BEYOND */
-.tv-anchor { background:#37515F; padding:72px 0; }
-.tv-anchor-grid { display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:center; }
-.tv-anchor-badge { width:150px; height:150px; background:#F0E8D8; display:flex; align-items:center; justify-content:center; position:relative; }
-.tv-anchor-badge span { font-weight:900; font-size:62px; color:#37515F; letter-spacing:-0.04em; }
-.tv-anchor-badge::after { content:''; position:absolute; inset:0; border:2px solid #B8BB90; transform:translate(10px,10px); }
-.tv-anchor-label { font-size:12px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#B8BB90; margin-bottom:12px; }
-#tv .tv-anchor h2 { font-size:clamp(26px,3.2vw,40px); font-weight:900; color:#fff; letter-spacing:-0.02em; margin-bottom:14px; }
-.tv-anchor p { font-size:16px; line-height:1.8; color:rgba(255,255,255,0.72); max-width:58ch; }
+/* SEASON SCHEDULE */
+#acptv .season { background:var(--ink); color:var(--cream); padding:92px 0; }
+#acptv .season-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:44px; }
+#acptv .season-h { font-family:'Bebas Neue',sans-serif; font-size:clamp(38px,5vw,64px); line-height:0.95; color:var(--cream); letter-spacing:0.01em; }
+#acptv .season-note { font-size:14px; color:rgba(240,232,216,0.55); }
+#acptv .sched { border-top:1px solid rgba(240,232,216,0.16); }
+#acptv .sched-row { display:grid; grid-template-columns:86px 1fr auto; align-items:center; gap:20px;
+  padding:19px 4px; border-bottom:1px solid rgba(240,232,216,0.12); }
+#acptv .sched-m { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--olive); letter-spacing:0.05em; }
+#acptv .sched-t { font-size:17px; font-weight:600; color:var(--cream); }
+#acptv .sched-s { font-size:12px; font-weight:700; color:var(--ink); background:var(--olive); padding:5px 11px; }
+#acptv .sched-soon { font-size:12px; font-weight:600; color:rgba(240,232,216,0.4); }
+#acptv .sched-row.live .sched-t { color:#fff; }
 
-.tv-beyond { background:#F0E8D8; padding:72px 0; text-align:center; }
-#tv .tv-beyond h2 { font-size:clamp(28px,3.6vw,46px); font-weight:900; color:#37515F; letter-spacing:-0.025em; margin-bottom:16px; }
-.tv-beyond p { font-size:17px; line-height:1.7; color:#55666e; max-width:620px; margin:0 auto 28px; }
-.tv-beyond-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+/* HOST */
+#acptv .host { background:var(--paper); padding:84px 0; }
+#acptv .host-grid { display:grid; grid-template-columns:auto 1fr; gap:48px; align-items:center; }
+#acptv .host-card { width:220px; }
+#acptv .host-card .frame { aspect-ratio:3/4; background:var(--ink); display:flex; align-items:center; justify-content:center; position:relative; }
+#acptv .host-card .frame span { font-family:'Bebas Neue',sans-serif; font-size:90px; color:var(--olive); line-height:1; }
+#acptv .host-card .cap { margin-top:12px; font-size:12px; font-weight:600; color:var(--muted); text-align:center; }
+#acptv .host-h { font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,60px); line-height:0.96; color:var(--ink); margin-bottom:18px; }
+#acptv .host p { font-size:17px; line-height:1.75; color:var(--slate); max-width:56ch; margin-bottom:22px; }
 
-@media(max-width:900px){
-  #tv .tvw { padding:0 22px; }
-  .tv-welcome-grid, .tv-featured-grid, .tv-anchor-grid { grid-template-columns:1fr; gap:34px; }
-  .tv-eps-grid, .tv-shows-grid { grid-template-columns:1fr; }
-  .tv-anchor-grid { text-align:left; }
+/* FOOTER */
+#acptv .tvf { background:var(--ink); color:rgba(240,232,216,0.72); padding:54px 0 40px; }
+#acptv .tvf-top { display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap; padding-bottom:30px; border-bottom:1px solid rgba(240,232,216,0.14); }
+#acptv .tvf-logo { font-family:'Bebas Neue',sans-serif; font-size:34px; color:var(--cream); letter-spacing:0.04em; }
+#acptv .tvf-logo em { color:var(--olive); font-style:normal; }
+#acptv .tvf-logo + div { font-size:13px; margin-top:8px; color:rgba(240,232,216,0.55); }
+#acptv .tvf-right { text-align:right; font-size:14px; line-height:1.9; }
+#acptv .tvf-right a { color:var(--cream); font-weight:600; }
+#acptv .tvf-note { padding-top:22px; font-size:11.5px; line-height:1.7; color:rgba(240,232,216,0.4); max-width:820px; }
+#acptv .tvf-back { margin-top:14px; font-size:13px; }
+#acptv .tvf-back a { color:var(--olive); font-weight:600; }
+
+@media(max-width:860px){
+  #acptv .wrap { padding:0 22px; }
+  #acptv .tvh-nav { gap:16px; }
+  #acptv .tvh-nav a:not(.tvh-talk) { display:none; }
+  #acptv .hero { padding:48px 0 0; }
+  #acptv .hero-grid { grid-template-columns:1fr; gap:38px; }
+  #acptv .hero-art { margin-bottom:-36px; }
+  #acptv .eps { grid-template-columns:1fr; gap:24px; }
+  #acptv .host-grid { grid-template-columns:1fr; gap:26px; }
+  #acptv .host-card { width:160px; }
+  #acptv .sched-row { grid-template-columns:54px 1fr auto; gap:12px; }
+  #acptv .tvf-top { flex-direction:column; }
+  #acptv .tvf-right { text-align:left; }
 }
 `
 
 export default function ACPTVPage() {
   return (
-    <>
-      <div id="bp">
-        <style dangerouslySetInnerHTML={{ __html: bpStyles + tvStyles }} />
-        <div className="bp-colorbar">
-          <span style={{ background: '#2C9143' }} /><span style={{ background: '#202A54' }} />
-          <span style={{ background: '#1179EC' }} /><span style={{ background: '#F6D200' }} />
+    <div id="acptv">
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+
+      {/* HEADER */}
+      <header className="tvh">
+        <div className="wrap tvh-row">
+          <a href="/acptv" className="tvh-logo">ACP<em>TV</em></a>
+          <nav className="tvh-nav">
+            <a href="#featured">Now Showing</a>
+            <a href="#season">The Season</a>
+            <a href="/acptv/the-cost-of-fast-money">Beyond the Story</a>
+            <a href={CAL} target="_blank" rel="noreferrer" className="tvh-talk">Let&apos;s Talk</a>
+          </nav>
         </div>
-        <BrokerNav current="acptv" />
-      </div>
+      </header>
 
-      <div id="tv">
-        {/* WELCOME — evergreen front door */}
-        <section className="tv-welcome">
-          <div className="tvw tv-welcome-grid">
-            <div>
-              <p className="tv-eyebrow">An Acoma Capital Partners Media Network</p>
-              <h1 className="tv-wordmark">ACP<span> TV</span></h1>
-              <p className="tv-welcome-lead">Real stories. Real challenges. A different perspective on commercial financing.</p>
-              <p className="tv-welcome-body">
-                Presented by Acoma Capital Partners, ACP TV explores the stories behind commercial
-                real estate financing, from unexpected challenges to overlooked opportunities.
-                Through short documentaries, educational features and articles, we help borrowers,
-                investors and brokers make sense of the financing challenges they encounter.
-              </p>
-              <div className="tv-welcome-invite">
-                <span className="tv-invite-line">When our stories start sounding like yours, let&apos;s continue the conversation.</span>
-                <a href={CAL} target="_blank" rel="noreferrer" className="tv-btn tv-btn-ghost">Let&apos;s Talk</a>
-              </div>
-            </div>
-            <div className="tv-welcome-media">
-              <span className="tv-media-note">Office Welcome</span>
-              <span className="tv-media-sub">Host video in production</span>
-            </div>
+      {/* HERO */}
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="hero-kicker">An Acoma Capital Partners media network</p>
+            <h1 className="hero-word">ACP<em>TV</em></h1>
+            <p className="hero-line">Short documentaries about the money problems nobody explains until it is too late.</p>
+            <p className="hero-sub">The stories behind commercial real estate financing, and what the people living them can do next.</p>
           </div>
-        </section>
-
-        {/* NOW FEATURED — January series */}
-        <section className="tv-featured">
-          <div className="tvw">
-            <p className="tv-sec-label"><b>Now Featured</b> · Acoma Capital Partners Presents</p>
-            <div className="tv-featured-grid">
-              <div className="tv-poster">
-                <img src="/acptv-poster.png" alt="Merchant Cash Advances: The Cost of Fast Money — a three-part documentary from Acoma Capital Partners" />
-                <span className="tv-poster-bar" />
-              </div>
-              <div>
-                <h2 className="tv-feat-title">Merchant Cash Advances: The Cost of Fast Money</h2>
-                <p className="tv-feat-desc">
-                  For a business owner facing financial pressure, access to capital can feel like a
-                  lifeline. But what happens when the cost of that capital begins to affect everything
-                  else? In this three-part documentary series, Gino from Acoma follows Carl, a composite
-                  character whose commercial property becomes part of a larger financial challenge.
-                </p>
-                <div className="tv-feat-actions">
-                  <a href="/acptv/the-cost-of-fast-money" className="tv-btn tv-btn-slate">Read the Story →</a>
-                  <span className="tv-feat-pending">Trailer premieres January 8</span>
-                </div>
-                <p className="tv-disclosure">
-                  Carl is a composite character inspired by the experiences of several clients. Names
-                  and details have been changed. Financing examples are illustrative.
-                </p>
-              </div>
-            </div>
+          <div className="hero-art">
+            <span className="hero-tag">Now Showing</span>
+            <img src="/acptv-poster.png" alt="The Cost of Fast Money — a three-part documentary from Acoma Capital Partners" />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* EPISODES */}
-        <section className="tv-eps">
-          <div className="tvw">
-            <p className="tv-sec-label"><b>This Week on ACP TV</b> · Season One</p>
-            <div className="tv-eps-grid">
-              {EPISODES.map((e, i) => (
-                <article key={e.title} className="tv-ep">
-                  <img src={e.art} alt={`Episode ${i + 1} — ${e.title}`} />
-                  <div className="tv-ep-cap">
-                    <span className="tv-ep-ord">Episode {String(i + 1).padStart(2, '0')}</span>
-                    <span className="tv-ep-date">Premieres {e.date}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* SEASON ONE — shows (no program labels) */}
-        <section className="tv-shows">
-          <div className="tvw">
-            <div className="tv-shows-head">
-              <div>
-                <p className="tv-sec-label"><b>Season One</b> · The Other Side of Capital</p>
-                <h2 className="tv-shows-h2">Twelve stories. One a month.</h2>
-              </div>
-            </div>
-            <div className="tv-shows-grid">
-              {SHOWS.map((s) => (
-                <article key={s.title} className={'tv-show' + (s.featured ? ' tv-show-feat' : '')}>
-                  <span className="tv-show-month">{s.month}</span>
-                  <h3 className="tv-show-title">{s.title}</h3>
-                  <p className="tv-show-problem">{s.problem}</p>
-                  <div className="tv-show-foot">
-                    <span className={'tv-show-status' + (s.featured ? ' live' : '')}>{s.status || `Coming ${s.month}`}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ANCHOR */}
-        <section className="tv-anchor">
-          <div className="tvw tv-anchor-grid">
-            <div className="tv-anchor-badge" aria-hidden="true"><span>G</span></div>
-            <div>
-              <p className="tv-anchor-label">Your Host</p>
-              <h2>Gino from Acoma.</h2>
-              <p>
-                Gino Rodrigues has spent decades arranging financing for the deals banks decline.
-                On ACP TV he walks through the problems he sees every week, plainly and without the
-                sales pitch, so the person living one of these stories knows there is a path worth a
-                conversation.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* BEYOND THE STORY */}
-        <section className="tv-beyond">
-          <div className="tvw">
-            <p className="tv-sec-label" style={{ textAlign: 'center' }}><b>Beyond the Story</b></p>
-            <h2>Every story has a companion.</h2>
-            <p>
-              Each series comes with a written page: the full story in plain language, the options
-              laid out, and a straight read on whether there is a path. If one of these sounds like
-              your situation, start there.
+      {/* FEATURED */}
+      <section className="feat" id="featured">
+        <div className="wrap">
+          <div className="feat-head">
+            <p className="feat-now">Season One, premiering this month</p>
+            <h2 className="feat-title">The Cost of Fast Money</h2>
+            <p className="feat-desc">
+              A business owner with a $1.2 million property reaches for a merchant cash advance to get
+              through a tight stretch. Over three short films, Gino from Acoma follows Carl, a composite
+              character, as fast money works its way all the way to the building, and shows what a
+              property owner can do before it gets there.
             </p>
-            <div className="tv-beyond-actions">
-              <a href="/acptv/the-cost-of-fast-money" className="tv-btn tv-btn-olive">Read The Cost of Fast Money →</a>
-              <a href={CAL} target="_blank" rel="noreferrer" className="tv-btn tv-btn-ghost">Let&apos;s Talk</a>
+            <div className="feat-actions">
+              <a href="/acptv/the-cost-of-fast-money" className="btn-ink">Read the companion</a>
+              <span className="feat-when">Trailer premieres January 8</span>
             </div>
           </div>
-        </section>
-      </div>
 
-      <div id="bp">
-        <BrokerFooter />
-      </div>
-    </>
+          <div className="eps">
+            {EPISODES.map((e, i) => (
+              <article key={e.title} className="ep">
+                <figure><img src={e.art} alt={`Episode ${i + 1}, ${e.title}`} /></figure>
+                <figcaption>
+                  <span className="ep-t">{e.title}</span>
+                  <span className="ep-d">Premieres {e.date}</span>
+                </figcaption>
+              </article>
+            ))}
+          </div>
+
+          <p className="disc">
+            Carl is a composite character inspired by the experiences of several clients. Names and
+            details have been changed, and the financing figures shown are illustrative. Acoma Capital
+            Partners arranges commercial financing and is not the lender. Nothing here is a promise of
+            approval.
+          </p>
+        </div>
+      </section>
+
+      {/* SEASON SCHEDULE */}
+      <section className="season" id="season">
+        <div className="wrap">
+          <div className="season-head">
+            <h2 className="season-h">The Season</h2>
+            <p className="season-note">The Other Side of Capital. One new story a month through 2027.</p>
+          </div>
+          <div className="sched">
+            {SEASON.map((s) => (
+              <div key={s.title} className={'sched-row' + (s.now ? ' live' : '')}>
+                <span className="sched-m">{s.month}</span>
+                <span className="sched-t">{s.title}</span>
+                {s.now
+                  ? <span className="sched-s">Now Showing</span>
+                  : <span className="sched-soon">Upcoming</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HOST */}
+      <section className="host">
+        <div className="wrap host-grid">
+          <div className="host-card">
+            <div className="frame"><span>G</span></div>
+            <p className="cap">Host video in production</p>
+          </div>
+          <div>
+            <h2 className="host-h">Your host, Gino from Acoma</h2>
+            <p>
+              Gino Rodrigues has spent decades arranging financing for the deals banks decline. On ACP
+              TV he walks through the problems he sees every week, plainly and without the sales pitch,
+              so the person living one of these stories knows there is a path worth a conversation.
+            </p>
+            <a href={CAL} target="_blank" rel="noreferrer" className="btn-ink">Let&apos;s talk</a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="tvf">
+        <div className="wrap">
+          <div className="tvf-top">
+            <div>
+              <div className="tvf-logo">ACP<em>TV</em></div>
+              <div>An Acoma Capital Partners media network</div>
+            </div>
+            <div className="tvf-right">
+              Gino Rodrigues<br />
+              <a href="tel:7207721327">(720) 772-1327</a><br />
+              <a href="mailto:ginorod@acomacapitalpartners.com">ginorod@acomacapitalpartners.com</a>
+            </div>
+          </div>
+          <p className="tvf-note">
+            ACP TV is an educational media project of Acoma Capital Partners, Inc., a Colorado real
+            estate company (License EC.100052724). Acoma Capital Partners arranges commercial financing
+            through third-party capital providers and is not a bank. Stories are composites for
+            illustration and are not a commitment to lend or a promise of any outcome.
+          </p>
+          <p className="tvf-back"><Link href="/">Back to Acoma Capital Partners</Link></p>
+        </div>
+      </footer>
+    </div>
   )
 }
