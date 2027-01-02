@@ -19,8 +19,10 @@ export default function LeadCapture() {
   const [hp, setHp] = useState(""); // honeypot — bots fill it, humans never see it
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
-  // Brokers filling in a deal on the portal are never interrupted.
-  const quiet = usePathname() === "/broker-portal";
+  // Brokers filling in a deal on the portal are never interrupted, and ACP TV
+  // keeps its own clean experience without the lending popup.
+  const path = usePathname();
+  const quiet = path === "/broker-portal" || path.startsWith("/acptv");
 
   useEffect(() => {
     if (quiet) return;
