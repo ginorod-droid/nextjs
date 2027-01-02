@@ -137,6 +137,19 @@ const css = `
 #acptv .tvf-back { margin-top:14px; font-size:13px; }
 #acptv .tvf-back a { color:var(--olive); font-weight:600; }
 
+/* cinematic polish, studio-site cues */
+#acptv .hero { position:relative; }
+#acptv .hero .wrap { position:relative; z-index:1; }
+#acptv .hero::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(130% 90% at 50% -10%, transparent 55%, rgba(0,0,0,0.38)); }
+#acptv .feat-meta { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+#acptv .feat-meta span { font-size:12px; font-weight:600; letter-spacing:0.02em; color:var(--slate);
+  border:1px solid rgba(55,81,95,0.26); padding:6px 13px; }
+@media (prefers-reduced-motion: no-preference){
+  #acptv .hero-art img { animation:acptv-reveal 1.5s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes acptv-reveal { from { transform:scale(1.08); opacity:0.2; } to { transform:scale(1); opacity:1; } }
+
 @media(max-width:860px){
   #acptv .wrap { padding:0 22px; }
   #acptv .tvh-nav { gap:16px; }
@@ -193,6 +206,11 @@ export default function ACPTVPage() {
           <div className="feat-head">
             <p className="feat-now">Season One, premiering this month</p>
             <h2 className="feat-title">The Cost of Fast Money</h2>
+            <div className="feat-meta">
+              <span>Three-part documentary</span>
+              <span>A new chapter every other day</span>
+              <span>Premieres January 8</span>
+            </div>
             <p className="feat-desc">
               A business owner with a $1.2 million property reaches for a merchant cash advance to get
               through a tight stretch. Over three short films, Gino from Acoma follows Carl, a composite
